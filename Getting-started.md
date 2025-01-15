@@ -6,9 +6,11 @@
 	- **Recommended:** "J-Link" OB ARM (Aliexpress, Amazon) is used in the steps outlined below.
 	- **Do not** use a ST-Link clone: these rely on the _hla_swd_ backend which doesn't work...
 - Soldering iron or probe kit ([PCBite](https://sensepeek.com/pcbite-20) thoroughly recommended)
+
 #### Optional
 - 3.3V USB-to-serial adapter (required for debugging, recommended)
-- USB device with EZSP firmware to make OTA updates
+- USB device with EZSP firmware to deploy OTA updates - for example _ZB-GW04_ or _Sonoff ZBDongle-E_.
+
 ## Warnings
 - You **cannot revert to the stock firmware** after wiping the device.
 - **DANGER: do not connect the device to mains voltage unless it's fully reassembled and debug adapters have been removed.** ZBMINIR2 uses a [capacative dropper](https://en.wikipedia.org/wiki/Capacitive_power_supply) DC power supply - as a result the _3.3v_ and _gnd_ pins may be at ~230V referenced to earth. Avoid hurting yourself or your computer.
