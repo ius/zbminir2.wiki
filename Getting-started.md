@@ -2,14 +2,16 @@
 #### Required
 - ZBMINIR2
 - Linux machine (any distribution, virtual machine is okay too)
-- SWD adapter/debug probe supported by OpenOCD - must be able to supply 3.3V.
-	- **Recommended:** "J-Link" OB ARM (Aliexpress, Amazon) is used in the steps outlined below.
+- Any SWD adapter/debug probe supported by OpenOCD - must be able to supply 3.3V.
+	- **Recommended:** "J-Link" OB ARM (Aliexpress, Amazon) is used in this guide ¹
 	- **Do not** use a ST-Link clone: these rely on the _hla_swd_ backend which doesn't work...
 - Soldering iron or probe kit ([PCBite](https://sensepeek.com/pcbite-20) thoroughly recommended)
 
 #### Optional
 - 3.3V USB-to-serial adapter (required for debugging, recommended)
 - USB device with EZSP firmware to deploy OTA updates - for example _ZB-GW04_ or _Sonoff ZBDongle-E_.
+
+¹ Multiple revisions of this adapter exist - some have micro USB, others have USB C. The USB C one does **not** work with a USB C/C cable - use a USB A/C cable!
 
 ## Warnings
 - You **cannot revert to the stock firmware** after wiping the device.
@@ -29,7 +31,14 @@ Building the firmware requires various Silabs utilities, while flashing needs a 
 
 <img src="https://github.com/user-attachments/assets/ad969db9-28c4-4ddb-9ea3-3e482459a629" width="800">
  
-2. Connect all marked test points to your debug probe. Solder them or use something like the [PCBite](https://sensepeek.com/pcbite-20) probe kit for a very convenient temporary setup.
+2. Connect all marked test points to your debug adapter. Solder them or use something like the [PCBite](https://sensepeek.com/pcbite-20) probe kit for a very convenient temporary setup.
+
+| Board | Adapter |
+| --- | --- |
+| 3V3 | VCC |
+| GND | GND |
+| CLK | SWCLK |
+| DIO | SWDIO |
 
 ## Unlocking
 1. Run OpenOCD passing the adapter/interface specific configuration file for your debug adapter (`-f interface/jlink.cfg`) and target configuration file (`-f openocd/efm32s2.cfg`). Press _CTRL+C_ to quit.
