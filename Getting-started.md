@@ -12,6 +12,7 @@
 - Silabs based Zigbee dongle with EZSP firmware - for example _ZB-GW04_ or _Sonoff ZBDongle-E_ for OTA updates/debugging ²
 
 ¹ Multiple revisions of this adapter exist - some have micro USB, others have USB C. The USB C one does **not** work with a USB C/C cable - use a USB A/C cable!
+
 ² Zigbee brokers like Zigbee2MQTT/ZHA also support OTA - using an EZSP dongle offers more control over the process and is (soon) documented here
 
 ## Warnings
