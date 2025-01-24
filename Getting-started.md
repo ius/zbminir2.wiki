@@ -44,6 +44,15 @@ Building the firmware requires various Silabs utilities, while flashing needs a 
 
 ## Unlocking
 1. Run OpenOCD passing the adapter/interface specific configuration file for your debug adapter (`-f interface/jlink.cfg`) and target configuration file (`-f openocd/efm32s2.cfg`). Press _CTRL+C_ to quit.
+
+> [!IMPORTANT]
+> OpenOCD needs to be able to access your debug adapter. The recommended approach is to create a [udev](https://wiki.archlinux.org/title/Udev) rule for the adapter:
+>
+> /etc/udev/rules.d/99-local.rules:
+> ```
+> SUBSYSTEMS=="usb", ATTRS{idVendor}=="1366", OWNER="myuser-changeme", GROUP="mygroup-changeme"
+> ```
+> Alternatively, you may choose to run OpenOCD as root
    
    If you have everything setup correctly, output should look like:
    
