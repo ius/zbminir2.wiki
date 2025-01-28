@@ -1,11 +1,11 @@
 If your device already runs the custom firmware you can install updates over the air.
 
-Refer to the _Software preparation_ section of the [Flashing] page for details on how to build the firmware - it also outputs an OTA image: `zbminir2_0x1286_<version>.ota`
+Refer to the _Software preparation_ section of the [[Getting Started]] page for details on how to build the firmware - it also outputs an OTA image: `zbminir2_0x1286_<version>.ota`
 
 This guide describes how to use an EZSP dongle to update the firmware - other OTA server implementations (such as _Zigbee2MQTT_) _should_ also work but are not documented here.
 
 > [!NOTE]
-> Make sure you've completed the steps up to and including the _Software preparation_ section of the [Flashing] page.
+> Make sure you've completed the steps up to and including the _Software preparation_ section of the [[Getting Started]] page.
 > 
 > Re-enter the nix shell if needed: `$ nix-shell nix/shell.nix`
 ## Hardware requirements
