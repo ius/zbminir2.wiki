@@ -9,7 +9,11 @@ This guide describes how to use an EZSP dongle to update the firmware - other OT
 > 
 > Re-enter the nix shell if needed: `$ nix-shell nix/shell.nix`
 ## Hardware requirements
-- Silabs based EZSP compatible Zigbee dongle, such as the _ZB-GW04_ or _Sonoff ZBDongle-E_
+- _ZB-GW04_ Zigbee dongle
+
+> [!NOTE]
+> Other Silabs based dongles _might_ work when flashed with EZSP firmware. Devices without hardware flow control (such as _Sonoff ZBDongle-E_) are currently [incompatible](https://github.com/ius/zbminir2/discussions/4#discussioncomment-11994508) with the SDK used by this project.
+
 ## Flashing the dongle
 Your dongle should be running _EZSP/NCP_ firmware with a Zigbee stack version that corresponds to the Simplicity SDK used by this repository for building the software. At the time of writing this is version **8.1.0**.
 
@@ -65,6 +69,15 @@ QueryNextImageRequest mfgId:0x1286 imageTypeId:0x0000, fw:0x00000001
 Next fw version is: 0x00000002
 ```
 
+> [!TIP]
+> If you don't get a response, instead form a new network and retry. This avoids issues with other OTA servers interfering.
+> ```
+> network leave
+> plugin network-creator start 1
+> plugin network-creator-security open-network
+> ```
+> Then join your target device to it by toggling the external switch 5 times in rapid succession.
+
 Eventually the device should report its upgrade status (`UpgradeEndReq`) and reboot if the image is accepted (`status: 0x00`):
 ```
 RX UpgradeEndReq status:00
@@ -73,6 +86,7 @@ Upgrade End Response: Upgrade Now
 ```
 
 An upgrade status other than `0x00` means an error has occurred.
+
 ## Troubleshooting
 Enable/disable printing of all received messages:
 ```
