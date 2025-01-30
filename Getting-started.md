@@ -9,11 +9,11 @@
 
 #### Optional
 - 3.3V USB-to-serial adapter (needed for debugging)
-- Silabs based Zigbee dongle with EZSP firmware - for example _ZB-GW04_ or _Sonoff ZBDongle-E_ for OTA updates/debugging ²
+- _ZB-GW04_ Zigbee dongle for [[OTA updates]]/debugging ²
 
 ¹ Multiple revisions of this adapter exist - some have micro USB, others have USB C. The USB C one does **not** work with a USB C/C cable - use a USB A/C cable!
 
-² Zigbee brokers like Zigbee2MQTT/ZHA also support OTA - using an EZSP dongle offers more control over the process and is (soon) documented here
+² Zigbee brokers like Zigbee2MQTT/ZHA also support OTA - using an EZSP dongle offers more control over the process and is documented here
 
 ## Warnings
 - You **cannot revert to the stock firmware** after wiping the device.
