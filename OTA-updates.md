@@ -60,7 +60,7 @@ NWK Steering network joined.
 
 Send an OTA notify command to the device you wish to update. Replace the node id `0x1234` in the command below by the short node id of the device you wish to update.
 ```
-plugin ota-server notify 0x1234 1 3 100 0x1286 0 5
+plugin ota-server notify 0x1234 1 3 100 0x1286 0 2
 ```
 
 The device should respond with a `QueryNextImageRequest`:
