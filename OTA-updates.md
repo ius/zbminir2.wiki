@@ -20,7 +20,7 @@ Your dongle should be running _EZSP/NCP_ firmware with a Zigbee stack version th
 >[!TIP]
 > If not using a _ZB-GW04_, make sure to use the right firmware for your dongle
 
-1. Obtain **8.1.0** _ncp_ firmware for your dongle. Nerivec's [silabs-firmware-builder](https://github.com/Nerivec/silabs-firmware-builder/) repository builds fairly up-to-date versions but these are not available as releases. Go [here](https://github.com/Nerivec/silabs-firmware-builder/actions/runs/12538101751) and scroll down to _Artifacts_. Pick the 115200 baud version.
+1. Obtain **8.1.0** _ncp_ firmware for your dongle - find the 8.1.0 release for _ZB-GW04_ [here](https://github.com/ius/zbminir2/raw/refs/heads/master/ota/easyiot_zb-gw04-1v2_zigbee_ncp_8.1.0.0_115200_hw_flow.gbl)
    
    For _ZB-GW04_ use: *easyiot_zb-gw04-1v2_zigbee_**ncp_8.1.0.0_115200**_hw_flow.gbl*
 
